@@ -14,11 +14,11 @@
     sentences: t.sentences.map(([en, sr]) => ({ id: 'ks:' + en, en, sr }))
   }));
   const PHRASES = window.PHRASES.map(t => ({
-    id: t.id, name: t.name, icon: t.icon,
+    id: t.id, lvl: t.lvl, name: t.name, icon: t.icon,
     items: t.items.map(([en, sr, alts]) => ({ id: 'ap:' + en, en, sr, alts: alts || [] }))
   }));
   const GRAMMAR = window.GRAMMAR.map(l => ({
-    id: l.id, name: l.name, sub: l.sub, html: l.html,
+    id: l.id, lvl: l.lvl, name: l.name, sub: l.sub, html: l.html,
     ex: l.ex.map(e => Object.assign({ id: 'ag:' + e.q }, e))
   }));
 
@@ -215,17 +215,25 @@
     { k: 'choose', icon: '☑️', name: 'Изабери', desc: 'Изабери тачан облик' },
     { k: 'gap', icon: '⌨️', name: 'Упиши', desc: 'Сам упиши реч која недостаје' }
   ];
+  const STEPS = ['основе', 'прошлост и питања', 'сложеније'];
   function viewAdult() {
     setTheme('adult');
-    app.innerHTML = top('Средњи ниво', '') + statBar('adult') + reviewBtn('adult') +
-      `<h2>Граматика</h2><div class="list">${GRAMMAR.map(l => {
-        const got = GR_ACTS.reduce((a, x) => a + stars('adult', l.id + ':' + x.k), 0);
-        return `<a class="row" href="#adult-g-${l.id}"><span><b>${esc(l.name)}</b><small>${esc(l.sub)}</small></span><span class="count">${got}/6 ★</span></a>`;
-      }).join('')}</div>
-      <h2>Реченице и фразе</h2><div class="list">${PHRASES.map(t => {
-        const got = PH_ACTS.reduce((a, x) => a + stars('adult', t.id + ':' + x.k), 0);
-        return `<a class="row" href="#adult-p-${t.id}"><span class="ic">${t.icon}</span><span><b>${esc(t.name)}</b><small>${t.items.length} реченица</small></span><span class="count">${got}/15 ★</span></a>`;
-      }).join('')}</div>`;
+    const gRow = l => {
+      const got = GR_ACTS.reduce((a, x) => a + stars('adult', l.id + ':' + x.k), 0);
+      return `<a class="row" href="#adult-g-${l.id}"><span class="ic">📘</span><span><b>${esc(l.name)}</b><small>${esc(l.sub)}</small></span><span class="count">${got}/6 ★</span></a>`;
+    };
+    const pRow = t => {
+      const got = PH_ACTS.reduce((a, x) => a + stars('adult', t.id + ':' + x.k), 0);
+      return `<a class="row" href="#adult-p-${t.id}"><span class="ic">${t.icon}</span><span><b>${esc(t.name)}</b><small>${t.items.length} реченица</small></span><span class="count">${got}/15 ★</span></a>`;
+    };
+    app.innerHTML = top('Средњи ниво', '') + statBar('adult') + reviewBtn('adult') + STEPS.map((name, i) => {
+      const gs = GRAMMAR.filter(l => l.lvl === i + 1), ps = PHRASES.filter(t => t.lvl === i + 1);
+      const max = gs.length * 6 + ps.length * 15;
+      const got = gs.reduce((a, l) => a + GR_ACTS.reduce((b, x) => b + stars('adult', l.id + ':' + x.k), 0), 0) +
+        ps.reduce((a, t) => a + PH_ACTS.reduce((b, x) => b + stars('adult', t.id + ':' + x.k), 0), 0);
+      return `<section class="step"><h2>${i + 1}. корак: ${name}</h2><span class="bar"><i style="width:${Math.round(got / max * 100)}%"></i></span>
+        <div class="list">${gs.map(gRow).join('')}${ps.map(pRow).join('')}</div></section>`;
+    }).join('');
     const r = app.querySelector('[data-review]'); if (r) r.onclick = () => startReview('adult');
   }
   const actRows = (acts, id) => `<div class="list">${acts.map(a =>

@@ -150,3 +150,6 @@ input.bad { border-color: var(--bad); background: var(--bad-bg); }
 .result .streak { font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Кораци средњег нивоа */
+.step .bar { margin: 0 4px 12px; height: 8px; }

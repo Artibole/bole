@@ -1,7 +1,49 @@
-// Садржај за нижи средњи ниво.
+// Садржај за средњи ниво, у три корака (lvl 1 је најлакши).
 // Фраза: [енглески, српски, (остали прихваћени одговори)].
 window.PHRASES = [
-  { id: 'intro', name: 'Упознавање', icon: '👋', items: [
+  { id: 'basic', lvl: 1, name: 'Прве реченице', icon: '🌱', items: [
+    ['I am tired.', 'Уморан сам.'],
+    ['She is my sister.', 'Она је моја сестра.'],
+    ['We are at home.', 'Ми смо код куће.', ['We are home.']],
+    ['This is my friend.', 'Ово је мој пријатељ.'],
+    ['I have a car.', 'Имам ауто.'],
+    ['He has two children.', 'Он има двоје деце.', ['He has two kids.']],
+    ['It is cold today.', 'Данас је хладно.', ['Today is cold.', 'Today it is cold.']],
+    ['I am not hungry.', 'Нисам гладан.'],
+    ['They are from Serbia.', 'Они су из Србије.'],
+    ['My name is Marko.', 'Зовем се Марко.', ['I am Marko.']],
+    ['The house is big.', 'Кућа је велика.'],
+    ['I like coffee.', 'Волим кафу.']
+  ] },
+  { id: 'everyday', lvl: 1, name: 'Сваки дан', icon: '🏡', items: [
+    ['I work every day.', 'Радим сваки дан.'],
+    ['I live in Serbia.', 'Живим у Србији.'],
+    ['She works in a shop.', 'Она ради у продавници.', ['She works in a store.']],
+    ['I do not smoke.', 'Не пушим.'],
+    ['We eat at home.', 'Једемо код куће.'],
+    ['He likes football.', 'Он воли фудбал.', ['He likes soccer.']],
+    ['I go to work by car.', 'Идем на посао колима.', ['I drive to work.']],
+    ['I want a coffee.', 'Хоћу кафу.', ['I want coffee.']],
+    ['She does not eat meat.', 'Она не једе месо.'],
+    ['I read in the evening.', 'Читам увече.'],
+    ['We have a small house.', 'Имамо малу кућу.'],
+    ['I need help.', 'Треба ми помоћ.']
+  ] },
+  { id: 'ask', lvl: 1, name: 'Кратка питања', icon: '❓', items: [
+    ['How are you?', 'Како си?'],
+    ['What is your name?', 'Како се зовеш?'],
+    ['Where do you live?', 'Где живиш?'],
+    ['Do you speak English?', 'Да ли говориш енглески?'],
+    ['How old are you?', 'Колико имаш година?'],
+    ['What time is it?', 'Колико је сати?'],
+    ['Where is the toilet?', 'Где је тоалет?', ['Where is the bathroom?']],
+    ['How much is it?', 'Колико кошта?', ['How much does it cost?', 'How much is this?']],
+    ['Is this your bag?', 'Да ли је ово твоја торба?'],
+    ['Do you have children?', 'Да ли имаш децу?', ['Do you have kids?', 'Do you have any children?']],
+    ['Can you help me?', 'Можеш ли да ми помогнеш?', ['Could you help me?']],
+    ['What is this?', 'Шта је ово?']
+  ] },
+  { id: 'intro', lvl: 2, name: 'Упознавање', icon: '👋', items: [
     ['Nice to meet you.', 'Драго ми је што смо се упознали.', ['Pleased to meet you.']],
     ['Where are you from?', 'Одакле си?'],
     ['I am from Serbia.', 'Ја сам из Србије.', ['I come from Serbia.']],
@@ -15,7 +57,7 @@ window.PHRASES = [
     ['How do you spell that?', 'Како се то пише?'],
     ['It was nice talking to you.', 'Било је лепо разговарати с тобом.']
   ] },
-  { id: 'daily', name: 'Свакодневица', icon: '☕', items: [
+  { id: 'daily', lvl: 2, name: 'Свакодневица', icon: '☕', items: [
     ['I usually get up at seven.', 'Обично устајем у седам.', ['I usually wake up at seven.']],
     ['I have coffee before work.', 'Пијем кафу пре посла.', ['I drink coffee before work.']],
     ['What are you doing this weekend?', 'Шта радиш овог викенда?'],
@@ -29,7 +71,7 @@ window.PHRASES = [
     ['I have already eaten.', 'Већ сам јео.'],
     ['What time does it start?', 'У колико сати почиње?']
   ] },
-  { id: 'travel', name: 'Путовање', icon: '✈️', items: [
+  { id: 'travel', lvl: 3, name: 'Путовање', icon: '✈️', items: [
     ['I would like to book a room.', 'Желео бих да резервишем собу.', ['I would like to reserve a room.']],
     ['How much is a ticket to London?', 'Колико кошта карта до Лондона?', ['How much does a ticket to London cost?']],
     ['Where is the nearest bus stop?', 'Где је најближа аутобуска станица?'],
@@ -43,7 +85,7 @@ window.PHRASES = [
     ['Can I pay by card?', 'Могу ли да платим картицом?'],
     ['I am looking for the city centre.', 'Тражим центар града.', ['I am looking for the city center.']]
   ] },
-  { id: 'food', name: 'Ресторан и куповина', icon: '🍽️', items: [
+  { id: 'food', lvl: 2, name: 'Ресторан и куповина', icon: '🍽️', items: [
     ['A table for two, please.', 'Сто за двоје, молим вас.'],
     ['Could we have the menu, please?', 'Можемо ли да добијемо јеловник, молим вас?', ['Can we have the menu, please?']],
     ['I would like a glass of water.', 'Желео бих чашу воде.'],
@@ -57,7 +99,7 @@ window.PHRASES = [
     ['I will take it.', 'Узећу то.'],
     ['Is there a supermarket near here?', 'Има ли супермаркет у близини?', ['Is there a supermarket nearby?']]
   ] },
-  { id: 'work', name: 'Посао', icon: '💼', items: [
+  { id: 'work', lvl: 3, name: 'Посао', icon: '💼', items: [
     ['I work as an engineer.', 'Радим као инжењер.'],
     ['I have a meeting at ten.', 'Имам састанак у десет.'],
     ['Could you send me the document?', 'Можете ли да ми пошаљете документ?', ['Can you send me the document?']],
@@ -71,7 +113,7 @@ window.PHRASES = [
     ['I am responsible for sales.', 'Задужен сам за продају.', ['I am in charge of sales.']],
     ['I am looking for a new job.', 'Тражим нови посао.']
   ] },
-  { id: 'city', name: 'У граду', icon: '🧭', items: [
+  { id: 'city', lvl: 2, name: 'У граду', icon: '🧭', items: [
     ['Excuse me, how do I get to the station?', 'Извините, како да стигнем до станице?'],
     ['Go straight and then turn left.', 'Идите право па скрените лево.'],
     ['It is on the right, next to the bank.', 'Са десне стране је, поред банке.'],
@@ -85,7 +127,7 @@ window.PHRASES = [
     ['Is this seat free?', 'Да ли је ово место слободно?', ['Is this seat taken?']],
     ['The shop is closed on Sundays.', 'Продавница не ради недељом.']
   ] },
-  { id: 'health', name: 'Здравље', icon: '🩺', items: [
+  { id: 'health', lvl: 3, name: 'Здравље', icon: '🩺', items: [
     ['I do not feel well.', 'Не осећам се добро.'],
     ['I have a headache.', 'Боли ме глава.'],
     ['I have had a cough for three days.', 'Кашљем већ три дана.'],
@@ -99,7 +141,7 @@ window.PHRASES = [
     ['I would like to make an appointment.', 'Желео бих да закажем преглед.'],
     ['Please call an ambulance.', 'Молим вас, позовите хитну помоћ.', ['Call an ambulance, please.']]
   ] },
-  { id: 'talk', name: 'Разговор и мишљење', icon: '💬', items: [
+  { id: 'talk', lvl: 3, name: 'Разговор и мишљење', icon: '💬', items: [
     ['What do you think about it?', 'Шта мислиш о томе?', ['What do you think of it?']],
     ['I am not sure.', 'Нисам сигуран.'],
     ['I agree with you.', 'Слажем се с тобом.'],
@@ -117,7 +159,52 @@ window.PHRASES = [
 
 // Граматика. Вежба: { q: реченица са ___, a: тачан одговор, o: понуђени, h: помоћ (основни облик) }.
 window.GRAMMAR = [
-  { id: 'pres-simple', name: 'Present Simple', sub: 'навике и чињенице',
+  { id: 'be', lvl: 1, name: 'Глагол be', sub: 'am, is, are',
+    html: `<p>Глагол <b>be</b> значи «бити» (јесам, јеси, је...).</p>
+<ul><li><b>I am</b> · <b>he / she / it is</b> · <b>you / we / they are</b></li>
+<li>Одрично: I <b>am not</b> · she <b>is not</b> · they <b>are not</b></li>
+<li>Питање: глагол иде напред: <b>Are</b> you tired? · <b>Is</b> he at home?</li></ul>
+<p>У енглеском се увек каже ко: <i>Уморан сам</i> → <i><b>I</b> am tired.</i></p>`,
+    ex: [
+      { q: 'I ___ from Serbia.', a: 'am', o: ['am', 'is', 'are'] },
+      { q: 'She ___ a teacher.', a: 'is', o: ['am', 'is', 'are'] },
+      { q: 'They ___ at home.', a: 'are', o: ['am', 'is', 'are'] },
+      { q: 'We ___ not tired.', a: 'are', o: ['am', 'is', 'are'] },
+      { q: '___ you hungry?', a: 'Are', o: ['Am', 'Is', 'Are'] },
+      { q: 'My brother ___ tall.', a: 'is', o: ['am', 'is', 'are'] },
+      { q: 'It ___ not expensive.', a: 'is', o: ['am', 'is', 'are'] },
+      { q: '___ he your friend?', a: 'Is', o: ['Am', 'Is', 'Are'] }
+    ] },
+  { id: 'have', lvl: 1, name: 'Имати', sub: 'have, has',
+    html: `<ul><li><b>I / you / we / they have</b> · <b>he / she / it has</b></li>
+<li>Одрично: I <b>do not have</b> · she <b>does not have</b></li>
+<li>Питање: <b>Do</b> you have...? · <b>Does</b> she have...?</li></ul>
+<p>После <b>does</b> увек иде <b>have</b>, не has: <i>She does not <b>have</b> a car.</i></p>`,
+    ex: [
+      { q: 'I ___ a dog.', a: 'have', o: ['have', 'has', 'am'] },
+      { q: 'She ___ two brothers.', a: 'has', o: ['have', 'has', 'is'] },
+      { q: 'We ___ a small flat.', a: 'have', o: ['have', 'has', 'are'] },
+      { q: 'He ___ not have a car.', a: 'does', o: ['do', 'does', 'is'] },
+      { q: '___ you have a pen?', a: 'Do', o: ['Do', 'Does', 'Are'] },
+      { q: 'My sister ___ long hair.', a: 'has', o: ['have', 'has', 'is'] },
+      { q: 'They do not ___ time.', a: 'have', o: ['have', 'has', 'having'] },
+      { q: '___ she have children?', a: 'Does', o: ['Do', 'Does', 'Is'] }
+    ] },
+  { id: 'pronouns', lvl: 1, name: 'Заменице', sub: 'my, your, his, her, me, him',
+    html: `<ul><li>Чије: I → <b>my</b> · you → <b>your</b> · he → <b>his</b> · she → <b>her</b> · we → <b>our</b> · they → <b>their</b></li>
+<li>Кога, коме: <b>me</b> · <b>you</b> · <b>him</b> · <b>her</b> · <b>us</b> · <b>them</b></li></ul>
+<p>Енглески нема «свој». Бира се према томе чије је: <i>Волим своју мајку</i> → <i>I love <b>my</b> mother.</i> · <i>Он воли своју мајку</i> → <i>He loves <b>his</b> mother.</i></p>`,
+    ex: [
+      { q: 'This is ___ book. (моја)', a: 'my', o: ['my', 'me', 'I'] },
+      { q: 'What is ___ name? (твоје)', a: 'your', o: ['you', 'your', 'yours'] },
+      { q: 'He loves ___ wife. (своју)', a: 'his', o: ['his', 'her', 'him'] },
+      { q: 'She is with ___ mother. (својом)', a: 'her', o: ['his', 'her', 'she'] },
+      { q: '___ house is small. (наша)', a: 'Our', o: ['Our', 'We', 'Us'] },
+      { q: 'Can you help ___? (мени)', a: 'me', o: ['me', 'my', 'I'] },
+      { q: 'I know ___. (њега)', a: 'him', o: ['him', 'his', 'he'] },
+      { q: '___ children are at school. (њихова)', a: 'Their', o: ['Their', 'They', 'Them'] }
+    ] },
+  { id: 'pres-simple', lvl: 1, name: 'Present Simple', sub: 'навике и чињенице',
     html: `<p>Користи се за оно што се <b>редовно</b> дешава и за чињенице.</p>
 <ul><li><b>I / you / we / they</b> work</li><li><b>he / she / it</b> work<b>s</b> (додаје се <b>-s</b>)</li>
 <li>Одрично: I <b>do not</b> work · she <b>does not</b> work</li><li>Питање: <b>Do</b> you work? · <b>Does</b> she work?</li></ul>
@@ -132,7 +219,7 @@ window.GRAMMAR = [
       { q: 'The shop ___ at nine.', a: 'opens', o: ['open', 'opens', 'opening'], h: 'open' },
       { q: 'We ___ not work on Sundays.', a: 'do', o: ['do', 'does', 'are'] }
     ] },
-  { id: 'pres-cont', name: 'Present Continuous', sub: 'оно што се дешава сада',
+  { id: 'pres-cont', lvl: 2, name: 'Present Continuous', sub: 'оно што се дешава сада',
     html: `<p>Користи се за радњу која траје <b>управо сада</b> или у овом периоду.</p>
 <ul><li><b>am / is / are</b> + глагол са <b>-ing</b></li><li>I <b>am</b> reading · she <b>is</b> reading · they <b>are</b> reading</li>
 <li>Одрично: She <b>is not</b> reading.</li><li>Питање: <b>Is</b> she reading?</li></ul>
@@ -147,7 +234,7 @@ window.GRAMMAR = [
       { q: 'We ___ for the bus.', a: 'are waiting', o: ['wait', 'are waiting', 'is waiting'], h: 'wait' },
       { q: 'I usually walk, but today I ___ the bus.', a: 'am taking', o: ['take', 'am taking', 'takes'], h: 'take' }
     ] },
-  { id: 'past-simple', name: 'Past Simple', sub: 'завршена радња у прошлости',
+  { id: 'past-simple', lvl: 2, name: 'Past Simple', sub: 'завршена радња у прошлости',
     html: `<p>Користи се за радњу која се <b>завршила</b> у прошлости (јуче, прошле године, пре два дана).</p>
 <ul><li>Правилни глаголи: + <b>-ed</b> (work → work<b>ed</b>)</li>
 <li>Неправилни се уче напамет: go → <b>went</b>, have → <b>had</b>, see → <b>saw</b>, buy → <b>bought</b>, eat → <b>ate</b>, make → <b>made</b></li>
@@ -163,7 +250,7 @@ window.GRAMMAR = [
       { q: 'I ___ breakfast at eight.', a: 'had', o: ['have', 'had', 'haved'], h: 'have' },
       { q: 'Where ___ you yesterday?', a: 'were', o: ['was', 'were', 'did'], h: 'be' }
     ] },
-  { id: 'pres-perfect', name: 'Present Perfect', sub: 'прошлост повезана са садашњошћу',
+  { id: 'pres-perfect', lvl: 3, name: 'Present Perfect', sub: 'прошлост повезана са садашњошћу',
     html: `<p>Користи се када <b>није важно када</b> се нешто десило, већ резултат или искуство, и за оно што <b>још траје</b>.</p>
 <ul><li><b>have / has</b> + трећи облик глагола (worked, gone, seen, been)</li>
 <li>I <b>have seen</b> that film. (искуство)</li><li>She <b>has lost</b> her key. (резултат: сада нема кључ)</li>
@@ -180,7 +267,7 @@ window.GRAMMAR = [
       { q: 'He has just ___ home.', a: 'gone', o: ['went', 'gone', 'go'], h: 'go' },
       { q: 'They have not arrived ___.', a: 'yet', o: ['yet', 'already', 'just'] }
     ] },
-  { id: 'future', name: 'Будућност', sub: 'will и going to',
+  { id: 'future', lvl: 3, name: 'Будућност', sub: 'will и going to',
     html: `<ul><li><b>will</b> + глагол: одлука у тренутку говора, обећање, предвиђање.<br><i>I <b>will help</b> you. · I think it <b>will rain</b>.</i></li>
 <li><b>am / is / are going to</b> + глагол: план који већ постоји.<br><i>I <b>am going to visit</b> my parents on Sunday.</i></li>
 <li>Одрично: <b>will not</b> (won't) · <b>is not going to</b></li></ul>
@@ -195,7 +282,7 @@ window.GRAMMAR = [
       { q: '___ you going to tell him?', a: 'Are', o: ['Are', 'Will', 'Do'] },
       { q: 'Do not worry, I ___ not be late.', a: 'will', o: ['will', 'am', 'do'] }
     ] },
-  { id: 'articles', name: 'Чланови', sub: 'a, an, the',
+  { id: 'articles', lvl: 2, name: 'Чланови', sub: 'a, an, the',
     html: `<p>Српски нема чланове, па се овде најчешће греши.</p>
 <ul><li><b>a / an</b>: једна ствар, први пут се помиње, било која. <b>an</b> је испред самогласника (an apple, an hour).</li>
 <li><b>the</b>: тачно одређена ствар, зна се која (већ поменута, једина те врсте).<br><i>I saw <b>a</b> dog. <b>The</b> dog was big. · <b>the</b> sun</i></li>
@@ -211,7 +298,7 @@ window.GRAMMAR = [
       { q: 'He works as ___ engineer.', a: 'an', o: ['a', 'an', 'the'] },
       { q: 'I need ___ new phone.', a: 'a', o: ['a', 'an', 'the'] }
     ] },
-  { id: 'prep-time', name: 'Предлози за време', sub: 'in, on, at',
+  { id: 'prep-time', lvl: 2, name: 'Предлози за време', sub: 'in, on, at',
     html: `<ul><li><b>at</b>: тачно време и тренутак: <i>at 5 o'clock, at noon, at night, at the weekend</i></li>
 <li><b>on</b>: дани и датуми: <i>on Monday, on 5 May, on my birthday</i></li>
 <li><b>in</b>: месеци, годишња доба, године, делови дана: <i>in July, in summer, in 2020, in the morning</i></li></ul>
@@ -226,7 +313,7 @@ window.GRAMMAR = [
       { q: 'I drink coffee ___ the morning.', a: 'in', o: ['in', 'on', 'at'] },
       { q: 'The film starts ___ noon.', a: 'at', o: ['in', 'on', 'at'] }
     ] },
-  { id: 'questions', name: 'Питања', sub: 'ред речи у питању',
+  { id: 'questions', lvl: 2, name: 'Питања', sub: 'ред речи у питању',
     html: `<p>У питању помоћни глагол иде <b>испред</b> субјекта.</p>
 <ul><li>Упитна реч + помоћни глагол + субјекат + глагол<br><i>Where <b>do you</b> live? · What <b>did she</b> say? · When <b>will they</b> come?</i></li>
 <li>Са be и can само се замене места: <i><b>Is he</b> at home? · <b>Can you</b> swim?</i></li>
@@ -242,7 +329,7 @@ window.GRAMMAR = [
       { q: '___ you help me, please?', a: 'Can', o: ['Can', 'Do', 'Are'] },
       { q: 'Why ___ they late yesterday?', a: 'were', o: ['were', 'did', 'was'] }
     ] },
-  { id: 'modals', name: 'Модални глаголи', sub: 'can, must, should, have to',
+  { id: 'modals', lvl: 3, name: 'Модални глаголи', sub: 'can, must, should, have to',
     html: `<ul><li><b>can</b>: умем, могу · <b>could</b>: могао сам; учтива молба</li>
 <li><b>must / have to</b>: морам · <b>do not have to</b>: не морам (није обавезно)</li>
 <li><b>must not</b>: не смем (забрањено)</li><li><b>should</b>: требало би (савет)</li></ul>
@@ -258,7 +345,7 @@ window.GRAMMAR = [
       { q: 'You do not ___ to come if you are busy.', a: 'have', o: ['have', 'must', 'should'] },
       { q: 'I ___ not find my keys yesterday.', a: 'could', o: ['could', 'can', 'should'] }
     ] },
-  { id: 'compare', name: 'Поређење придева', sub: 'bigger, more expensive, the best',
+  { id: 'compare', lvl: 3, name: 'Поређење придева', sub: 'bigger, more expensive, the best',
     html: `<ul><li>Кратки придеви: + <b>-er</b>, <b>the</b> + <b>-est</b>: <i>small → smaller → the smallest</i></li>
 <li>Дуги придеви: <b>more</b>, <b>the most</b>: <i>expensive → more expensive → the most expensive</i></li>
 <li>На -y: <i>happy → happ<b>ier</b> → the happ<b>iest</b></i></li>
